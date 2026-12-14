@@ -16,7 +16,7 @@ public sealed class AppointmentController(
     /// Получить все приёмы
     /// </summary>
     [HttpGet]
-    [EndpointSummary("Get all appointments")]
+    [EndpointSummary("Получить все приёмы")]
     [ProducesResponseType(typeof(IReadOnlyList<AppointmentDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<AppointmentDto>>> GetAll()
     {
@@ -33,7 +33,7 @@ public sealed class AppointmentController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get appointment by ID")]
+    [EndpointSummary("Получить приём по идентификатору")]
     [ProducesResponseType(typeof(AppointmentDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<AppointmentDto>> Get(int id)
@@ -55,7 +55,7 @@ public sealed class AppointmentController(
     /// </summary>
     /// <param name="request">Данные запроса</param>
     [HttpPost]
-    [EndpointSummary("Create appointment")]
+    [EndpointSummary("Создать приём")]
     [ProducesResponseType(typeof(AppointmentDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<AppointmentDto>> Create(SaveAppointmentRequest request)
@@ -74,7 +74,7 @@ public sealed class AppointmentController(
     /// <param name="id">Идентификатор записи</param>
     /// <param name="request">Данные запроса</param>
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update appointment")]
+    [EndpointSummary("Обновить приём")]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(AppointmentDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -93,7 +93,7 @@ public sealed class AppointmentController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpDelete("{id:int}")]
-    [EndpointSummary("Delete appointment")]
+    [EndpointSummary("Удалить приём")]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(int id)
@@ -111,7 +111,7 @@ public sealed class AppointmentController(
     /// </summary>
     /// <param name="roomNumber">Номер кабинета</param>
     [HttpGet("current-month")]
-    [EndpointSummary("Get appointments for the current month")]
+    [EndpointSummary("Получить приёмы за текущий месяц")]
     [ProducesResponseType(typeof(IReadOnlyList<AppointmentDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<IReadOnlyList<AppointmentDto>>> CurrentMonth([FromQuery] int roomNumber)

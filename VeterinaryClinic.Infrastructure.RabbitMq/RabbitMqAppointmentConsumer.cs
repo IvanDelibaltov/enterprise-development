@@ -59,9 +59,11 @@ public sealed class RabbitMqAppointmentConsumer(
             var request = JsonSerializer.Deserialize<SaveAppointmentRequest>(delivery.Body.Span)
                 ?? throw new JsonException("Получен пустой контракт приёма");
 
-            if (request.PetId <= 0 || request.VeterinarianId <= 0 || request.RoomNumber <= 0 ||
-                request.AppointmentDate.Kind != DateTimeKind.Unspecified)
-                throw new ArgumentException("Некорректные поля контракта приёма");
+            // Время приёма задаётся без часового пояса.
+            request = request with
+            {
+                AppointmentDate = DateTime.SpecifyKind(request.AppointmentDate, DateTimeKind.Unspecified)
+            };
 
             await using var scope = scopeFactory.CreateAsyncScope();
             var service = scope.ServiceProvider.GetRequiredService<IAppointmentService>();

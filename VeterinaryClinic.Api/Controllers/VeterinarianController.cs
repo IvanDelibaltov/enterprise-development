@@ -19,7 +19,7 @@ public sealed class VeterinarianController(
     /// Получить всех ветеринаров
     /// </summary>
     [HttpGet]
-    [EndpointSummary("Get all veterinarians")]
+    [EndpointSummary("Получить всех ветеринаров")]
     [ProducesResponseType(typeof(IReadOnlyList<VeterinarianDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<VeterinarianDto>>> GetAll()
     {
@@ -40,7 +40,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get veterinarian by ID")]
+    [EndpointSummary("Получить ветеринара по идентификатору")]
     [ProducesResponseType(typeof(VeterinarianDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<VeterinarianDto>> Get(int id)
@@ -70,7 +70,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="request">Данные запроса</param>
     [HttpPost]
-    [EndpointSummary("Create veterinarian")]
+    [EndpointSummary("Создать ветеринара")]
     [ProducesResponseType(typeof(VeterinarianDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<VeterinarianDto>> Create(
@@ -98,7 +98,7 @@ public sealed class VeterinarianController(
     /// <param name="id">Идентификатор записи</param>
     /// <param name="request">Данные запроса</param>
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update veterinarian")]
+    [EndpointSummary("Обновить ветеринара")]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(VeterinarianDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -127,7 +127,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpDelete("{id:int}")]
-    [EndpointSummary("Delete veterinarian")]
+    [EndpointSummary("Удалить ветеринара")]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(int id)
@@ -152,7 +152,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="species">Вид животного</param>
     [HttpGet("by-species/{species}")]
-    [EndpointSummary("Get veterinarians by animal species")]
+    [EndpointSummary("Получить ветеринаров по виду животного")]
     [ProducesResponseType(typeof(IReadOnlyList<VeterinarianDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<VeterinarianDto>>> BySpecies(
         AnimalType species)
@@ -178,7 +178,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="id">Идентификатор ветеринара</param>
     [HttpGet("{id:int}/appointments")]
-    [EndpointSummary("Get appointments by veterinarian")]
+    [EndpointSummary("Получить приёмы ветеринара")]
     [ProducesResponseType(typeof(IReadOnlyList<AppointmentDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IReadOnlyList<AppointmentDto>>> GetAppointments(int id)
@@ -204,7 +204,7 @@ public sealed class VeterinarianController(
     /// </summary>
     /// <param name="id">Идентификатор ветеринара</param>
     [HttpGet("{id:int}/pets")]
-    [EndpointSummary("Get pets by veterinarian")]
+    [EndpointSummary("Получить питомцев ветеринара без повторов")]
     [ProducesResponseType(typeof(IReadOnlyList<PetDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IReadOnlyList<PetDto>>> PetsByDoctor(int id)

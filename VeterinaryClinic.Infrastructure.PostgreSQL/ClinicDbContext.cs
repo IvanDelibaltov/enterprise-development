@@ -4,15 +4,46 @@ using VeterinaryClinic.Domain.Data;
 
 namespace VeterinaryClinic.Infrastructure.PostgreSQL;
 
+/// <summary>
+/// Предоставляет доступ к данным ветеринарной клиники в PostgreSQL
+/// </summary>
+/// <param name="options">Параметры контекста базы данных</param>
 public sealed class ClinicDbContext(DbContextOptions<ClinicDbContext> options) : DbContext(options)
 {
+    /// <summary>
+    /// Породы животных
+    /// </summary>
     public DbSet<Breed> Breeds => Set<Breed>();
+
+    /// <summary>
+    /// Специализации ветеринаров
+    /// </summary>
     public DbSet<Specialization> Specializations => Set<Specialization>();
+
+    /// <summary>
+    /// Владельцы питомцев
+    /// </summary>
     public DbSet<Owner> Owners => Set<Owner>();
+
+    /// <summary>
+    /// Ветеринары клиники
+    /// </summary>
     public DbSet<Veterinarian> Veterinarians => Set<Veterinarian>();
+
+    /// <summary>
+    /// Питомцы клиники
+    /// </summary>
     public DbSet<Pet> Pets => Set<Pet>();
+
+    /// <summary>
+    /// Приёмы ветеринаров
+    /// </summary>
     public DbSet<Appointment> Appointments => Set<Appointment>();
 
+    /// <summary>
+    /// Настраивает схему базы данных, связи сущностей и начальные данные
+    /// </summary>
+    /// <param name="modelBuilder">Построитель модели данных</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Breed>(b =>
@@ -114,6 +145,11 @@ public sealed class ClinicDbContext(DbContextOptions<ClinicDbContext> options) :
         }
     }
 
+    /// <summary>
+    /// Преобразует имя свойства в имя столбца в формате snake_case
+    /// </summary>
+    /// <param name="name">Имя свойства</param>
+    /// <returns>Имя столбца</returns>
     private static string ToSnakeCase(string name)
         => System.Text.RegularExpressions.Regex.Replace(name, "([a-z0-9])([A-Z])", "$1_$2").ToLowerInvariant();
 }

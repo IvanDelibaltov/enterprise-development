@@ -17,7 +17,7 @@ public sealed class BreedController(
     /// Получить все породы
     /// </summary>
     [HttpGet]
-    [EndpointSummary("Get all breeds")]
+    [EndpointSummary("Получить все породы")]
     [ProducesResponseType(typeof(IReadOnlyList<BreedDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<BreedDto>>> GetAll()
     {
@@ -34,7 +34,7 @@ public sealed class BreedController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get breed by ID")]
+    [EndpointSummary("Получить породу по идентификатору")]
     [ProducesResponseType(typeof(BreedDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<BreedDto>> Get(int id)
@@ -57,7 +57,7 @@ public sealed class BreedController(
     /// </summary>
     /// <param name="request">Данные запроса</param>
     [HttpPost]
-    [EndpointSummary("Create breed")]
+    [EndpointSummary("Создать породу")]
     [ProducesResponseType(typeof(BreedDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<BreedDto>> Create(SaveBreedRequest request)
@@ -84,7 +84,7 @@ public sealed class BreedController(
     /// <param name="id">Идентификатор записи</param>
     /// <param name="request">Данные запроса</param>
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update breed")]
+    [EndpointSummary("Обновить породу")]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(BreedDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -113,7 +113,7 @@ public sealed class BreedController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpDelete("{id:int}")]
-    [EndpointSummary("Delete breed")]
+    [EndpointSummary("Удалить породу")]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(int id)
@@ -138,7 +138,7 @@ public sealed class BreedController(
     /// </summary>
     /// <param name="id">Идентификатор породы</param>
     [HttpGet("{id:int}/repeated-appointments/count")]
-    [EndpointSummary("Count repeated appointments by breed")]
+    [EndpointSummary("Посчитать повторные приёмы по породе")]
     [ProducesResponseType(typeof(int), StatusCodes.Status200OK)]
     public async Task<ActionResult<int>> RepeatedCount(int id)
     {
@@ -163,7 +163,7 @@ public sealed class BreedController(
     /// </summary>
     /// <param name="id">Идентификатор породы</param>
     [HttpGet("{id:int}/pets")]
-    [EndpointSummary("Get pets by breed")]
+    [EndpointSummary("Получить питомцев по породе")]
     [ProducesResponseType(typeof(IReadOnlyList<PetDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IReadOnlyList<PetDto>>> GetPets(int id)

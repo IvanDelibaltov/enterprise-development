@@ -17,7 +17,7 @@ public sealed class SpecializationController(
     /// Получить все специализации
     /// </summary>
     [HttpGet]
-    [EndpointSummary("Get all specializations")]
+    [EndpointSummary("Получить все специализации")]
     [ProducesResponseType(typeof(IReadOnlyList<SpecializationDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<SpecializationDto>>> GetAll()
     {
@@ -38,7 +38,7 @@ public sealed class SpecializationController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get specialization by ID")]
+    [EndpointSummary("Получить специализацию по идентификатору")]
     [ProducesResponseType(typeof(SpecializationDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<SpecializationDto>> Get(int id)
@@ -68,7 +68,7 @@ public sealed class SpecializationController(
     /// </summary>
     /// <param name="request">Данные запроса</param>
     [HttpPost]
-    [EndpointSummary("Create specialization")]
+    [EndpointSummary("Создать специализацию")]
     [ProducesResponseType(typeof(SpecializationDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<SpecializationDto>> Create(
@@ -96,7 +96,7 @@ public sealed class SpecializationController(
     /// <param name="id">Идентификатор записи</param>
     /// <param name="request">Данные запроса</param>
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update specialization")]
+    [EndpointSummary("Обновить специализацию")]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(SpecializationDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -125,7 +125,7 @@ public sealed class SpecializationController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpDelete("{id:int}")]
-    [EndpointSummary("Delete specialization")]
+    [EndpointSummary("Удалить специализацию")]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(int id)
@@ -150,7 +150,7 @@ public sealed class SpecializationController(
     /// </summary>
     /// <param name="id">Идентификатор специализации</param>
     [HttpGet("{id:int}/veterinarians")]
-    [EndpointSummary("Get veterinarians by specialization")]
+    [EndpointSummary("Получить ветеринаров по специализации")]
     [ProducesResponseType(typeof(IReadOnlyList<VeterinarianDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IReadOnlyList<VeterinarianDto>>> GetVeterinarians(int id)

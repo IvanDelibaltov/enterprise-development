@@ -18,7 +18,7 @@ public sealed class PetController(
     /// Получить всех питомцев
     /// </summary>
     [HttpGet]
-    [EndpointSummary("Get all pets")]
+    [EndpointSummary("Получить всех питомцев")]
     [ProducesResponseType(typeof(IReadOnlyList<PetDto>), StatusCodes.Status200OK)]
     public async Task<ActionResult<IReadOnlyList<PetDto>>> GetAll()
     {
@@ -39,7 +39,7 @@ public sealed class PetController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpGet("{id:int}")]
-    [EndpointSummary("Get pet by ID")]
+    [EndpointSummary("Получить питомца по идентификатору")]
     [ProducesResponseType(typeof(PetDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<PetDto>> Get(int id)
@@ -69,7 +69,7 @@ public sealed class PetController(
     /// </summary>
     /// <param name="request">Данные запроса</param>
     [HttpPost]
-    [EndpointSummary("Create pet")]
+    [EndpointSummary("Создать питомца")]
     [ProducesResponseType(typeof(PetDto), StatusCodes.Status201Created)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<PetDto>> Create(SavePetRequest request)
@@ -96,7 +96,7 @@ public sealed class PetController(
     /// <param name="id">Идентификатор записи</param>
     /// <param name="request">Данные запроса</param>
     [HttpPut("{id:int}")]
-    [EndpointSummary("Update pet")]
+    [EndpointSummary("Обновить питомца")]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(PetDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -125,7 +125,7 @@ public sealed class PetController(
     /// </summary>
     /// <param name="id">Идентификатор записи</param>
     [HttpDelete("{id:int}")]
-    [EndpointSummary("Delete pet")]
+    [EndpointSummary("Удалить питомца")]
     [ProducesResponseType(StatusCodes.Status409Conflict)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     public async Task<IActionResult> Delete(int id)
@@ -150,7 +150,7 @@ public sealed class PetController(
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     [HttpGet("{id:int}/appointments")]
-    [EndpointSummary("Get appointments by pet")]
+    [EndpointSummary("Возвращает приёмы питомца")]
     [ProducesResponseType(typeof(IReadOnlyList<AppointmentDto>), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<IReadOnlyList<AppointmentDto>>> GetAppointments(int id)
@@ -176,7 +176,7 @@ public sealed class PetController(
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     [HttpGet("{id:int}/owner")]
-    [EndpointSummary("Get owner of pet")]
+    [EndpointSummary("Возвращает владельца питомца")]
     [ProducesResponseType(typeof(OwnerDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<OwnerDto>> GetOwner(int id)

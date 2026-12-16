@@ -14,6 +14,10 @@ namespace VeterinaryClinic.Tests;
 /// </summary>
 public class AppointmentGeneratorTests
 {
+    /// <summary>
+    /// Формирует настройки генератора для тестовых сценариев
+    /// </summary>
+    /// <returns>Настройки генератора</returns>
     private static IOptions<AppointmentGeneratorOptions> CreateOptions() => Options.Create(
         new AppointmentGeneratorOptions
         {
@@ -32,6 +36,9 @@ public class AppointmentGeneratorTests
             ]
         });
 
+    /// <summary>
+    /// Проверяет совместимость питомцев и ветеринаров, допустимость даты и отсутствие повторяющихся слотов
+    /// </summary>
     [Fact]
     public void GeneratedAppointmentsAreCompatibleAndHaveDistinctSlots()
     {
@@ -52,6 +59,9 @@ public class AppointmentGeneratorTests
         });
     }
 
+    /// <summary>
+    /// Проверяет сохранение сгенерированных контрактов через прикладной сервис
+    /// </summary>
     [Fact]
     public async Task GeneratedAppointmentsCanBeSavedThroughApplicationService()
     {
@@ -72,6 +82,9 @@ public class AppointmentGeneratorTests
         Assert.Equal(before + 10, (await service.AppointmentsAsync(cancellationToken)).Count);
     }
 
+    /// <summary>
+    /// Проверяет соблюдение общего лимита генерации и размеров партий
+    /// </summary>
     [Fact]
     public async Task BackgroundServicePublishesExactLimitInBatches()
     {
@@ -87,10 +100,17 @@ public class AppointmentGeneratorTests
         Assert.Equal(new[] { 4, 4, 2 }, publisher.BatchSizes);
     }
 
+    /// <summary>
+    /// Тестовый отправитель, сохраняющий размеры опубликованных партий
+    /// </summary>
     private sealed class RecordingPublisher : IAppointmentPublisher
     {
+        /// <summary>
+        /// Размеры отправленных партий контрактов
+        /// </summary>
         public List<int> BatchSizes { get; } = [];
 
+        /// <inheritdoc />
         public Task PublishAsync(IReadOnlyList<SaveAppointmentRequest> appointments,
             CancellationToken cancellationToken)
         {

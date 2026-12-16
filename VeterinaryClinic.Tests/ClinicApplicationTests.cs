@@ -17,6 +17,10 @@ namespace VeterinaryClinic.Tests;
 /// </summary>
 public class ClinicApplicationTests
 {
+    /// <summary>
+    /// Создаёт поставщик зависимостей с тестовыми репозиториями и начальными данными
+    /// </summary>
+    /// <returns>Поставщик зависимостей для теста</returns>
     private static async Task<ServiceProvider> CreateProviderAsync()
     {
         var services = new ServiceCollection();
@@ -31,6 +35,9 @@ public class ClinicApplicationTests
         return provider;
     }
 
+    /// <summary>
+    /// Проверяет появление владельца в аналитическом запросе после добавления питомца
+    /// </summary>
     [Fact]
     public async Task CreatedPetAppearsInOwnersAnalyticQuery()
     {
@@ -45,6 +52,9 @@ public class ClinicApplicationTests
         Assert.DoesNotContain(8, (await owners.OwnersWithMultiplePetsAsync(TestContext.Current.CancellationToken)).Select(x => x.Id));
     }
 
+    /// <summary>
+    /// Проверяет соответствие начальных владельцев и их питомцев
+    /// </summary>
     [Fact]
     public async Task InitialOwnersContainTheirPets()
     {
@@ -61,6 +71,9 @@ public class ClinicApplicationTests
         }
     }
 
+    /// <summary>
+    /// Проверяет обновление коллекций обоих владельцев при смене владельца питомца
+    /// </summary>
     [Fact]
     public async Task CreatingAndReassigningPetUpdatesBothOwners()
     {
@@ -84,6 +97,9 @@ public class ClinicApplicationTests
         Assert.Null(pet.Owner);
     }
 
+    /// <summary>
+    /// Проверяет удаление питомца из коллекции владельца
+    /// </summary>
     [Fact]
     public async Task DeletingPetRemovesItFromOwnerCollection()
     {
@@ -97,6 +113,9 @@ public class ClinicApplicationTests
         Assert.DoesNotContain(owner.Pets, pet => pet.Id == created.Id);
     }
 
+    /// <summary>
+    /// Проверяет разрыв связи с питомцами при удалении владельца
+    /// </summary>
     [Fact]
     public async Task DeletingOwnerUnlinksTheirPets()
     {
@@ -113,6 +132,9 @@ public class ClinicApplicationTests
         Assert.Null(await owners.GetAsync(1, TestContext.Current.CancellationToken));
     }
 
+    /// <summary>
+    /// Проверяет отклонение некорректных данных владельца
+    /// </summary>
     [Fact]
     public async Task InvalidOwnerIsRejected()
     {
@@ -122,6 +144,9 @@ public class ClinicApplicationTests
             new SavePetRequest("Test", 1, new DateOnly(2020, 1, 1), 2.5, 99999), TestContext.Current.CancellationToken));
     }
 
+    /// <summary>
+    /// Проверяет запрет изменения вида животного у используемой породы
+    /// </summary>
     [Fact]
     public async Task ChangingSpeciesOfUsedBreedIsRejected()
     {
@@ -134,6 +159,9 @@ public class ClinicApplicationTests
             new SaveBreedRequest(existing.Name, different), TestContext.Current.CancellationToken));
     }
 
+    /// <summary>
+    /// Проверяет запрет смены породы питомца при несовместимом существующем приёме
+    /// </summary>
     [Fact]
     public async Task PetBreedChangeRejectsIncompatibleExistingAppointment()
     {
@@ -152,6 +180,9 @@ public class ClinicApplicationTests
         Assert.Same(originalBreed, pet.Breed);
     }
 
+    /// <summary>
+    /// Проверяет запрет смены специализации ветеринара при несовместимом существующем приёме
+    /// </summary>
     [Fact]
     public async Task VeterinarianSpecializationChangeRejectsIncompatibleExistingAppointment()
     {
@@ -170,6 +201,9 @@ public class ClinicApplicationTests
         Assert.Same(original, vet.Specialization);
     }
 
+    /// <summary>
+    /// Проверяет доступность сведений о приёмах со стороны питомца и ветеринара
+    /// </summary>
     [Fact]
     public async Task AppointmentRelationsAreAvailableFromBothSides()
     {
@@ -183,6 +217,9 @@ public class ClinicApplicationTests
         await Assert.ThrowsAsync<KeyNotFoundException>(async () => await vets.AppointmentsByVeterinarianAsync(-1, TestContext.Current.CancellationToken));
     }
 
+    /// <summary>
+    /// Проверяет количество и последовательность идентификаторов начальных специализаций
+    /// </summary>
     [Fact]
     public async Task SeedContainsTenSpecializationsWithSequentialIds()
     {
@@ -192,6 +229,9 @@ public class ClinicApplicationTests
         Assert.Equal(Enumerable.Range(1, 10), ids);
     }
 
+    /// <summary>
+    /// Проверяет отклонение записи на прошедшую дату
+    /// </summary>
     [Fact]
     public async Task HistoricalAppointmentIsRejected()
     {
@@ -201,6 +241,9 @@ public class ClinicApplicationTests
             new SaveAppointmentRequest(1, 1, new DateTime(1999, 1, 1), 101, false), TestContext.Current.CancellationToken));
     }
 
+    /// <summary>
+    /// Проверяет запрет совпадения кабинета и времени при создании и изменении приёма
+    /// </summary>
     [Fact]
     public async Task DuplicateRoomAndTimeIsRejectedOnCreateAndUpdate()
     {
@@ -217,6 +260,9 @@ public class ClinicApplicationTests
             new SaveAppointmentRequest(1, 1, time, 909, false), TestContext.Current.CancellationToken)).Id);
     }
 
+    /// <summary>
+    /// Проверяет отклонение стажа, несовместимого с возрастом ветеринара
+    /// </summary>
     [Fact]
     public async Task ImpossibleVeterinarianExperienceIsRejected()
     {

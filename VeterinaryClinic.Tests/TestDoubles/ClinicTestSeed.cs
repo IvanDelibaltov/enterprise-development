@@ -94,6 +94,15 @@ public static class ClinicTestSeed
         }
     }
 
+    /// <summary>
+    /// Получает обязательную сущность из репозитория по идентификатору
+    /// </summary>
+    /// <typeparam name="T">Тип сущности</typeparam>
+    /// <param name="repository">Репозиторий сущностей</param>
+    /// <param name="id">Идентификатор сущности</param>
+    /// <param name="entityName">Название сущности для сообщения об ошибке</param>
+    /// <returns>Найденная сущность</returns>
+    /// <exception cref="InvalidOperationException">Обязательная сущность отсутствует в тестовых данных</exception>
     private static async Task<T> RequireAsync<T>(IRepository<T> repository, int id, string entityName) where T : class, IEntity
     {
         return await repository.GetAsync(id)

@@ -11,6 +11,7 @@ namespace VeterinaryClinic.Api;
 /// <summary>
 /// Обрабатывает исключения API и возвращает соответствующий HTTP-ответ
 /// </summary>
+/// <param name="logger">Журнал событий</param>
 public sealed class ApiExceptionHandler(ILogger<ApiExceptionHandler> logger) : IExceptionHandler
 {
     /// <inheritdoc />

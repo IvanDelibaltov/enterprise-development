@@ -12,10 +12,19 @@ namespace VeterinaryClinic.Generator.RabbitMq;
 public sealed class RabbitMqAppointmentPublisher(
     IConnection connection, IConfiguration configuration) : IAppointmentPublisher
 {
+    /// <summary>
+    /// Имя обменника RabbitMQ
+    /// </summary>
     private readonly string _exchange = configuration["RabbitMQ:ExchangeName"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:ExchangeName");
+    /// <summary>
+    /// Имя очереди контрактов приёмов
+    /// </summary>
     private readonly string _queue = configuration["RabbitMQ:QueueName"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:QueueName");
+    /// <summary>
+    /// Ключ маршрутизации контрактов приёмов
+    /// </summary>
     private readonly string _routingKey = configuration["RabbitMQ:RoutingKey"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:RoutingKey");
 

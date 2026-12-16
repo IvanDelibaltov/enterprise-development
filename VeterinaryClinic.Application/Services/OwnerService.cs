@@ -12,8 +12,16 @@ namespace VeterinaryClinic.Application.Services;
 /// <summary>
 /// Выполняет операции с ресурсом «владелец»
 /// </summary>
+/// <param name="owners">Репозиторий владельцев</param>
+/// <param name="pets">Репозиторий питомцев</param>
+/// <param name="analytics">Сервис аналитических запросов по владельцам</param>
 public sealed class OwnerService(IRepository<Owner> owners, IRepository<Pet> pets, IOwnerAnalytics analytics) : IOwnerService
 {
+    /// <summary>
+    /// Проверяет заполнение обязательных данных владельца
+    /// </summary>
+    /// <param name="x">Проверяемые данные владельца</param>
+    /// <exception cref="ArgumentException">Переданы недопустимые данные</exception>
     private static void Validate(SaveOwnerRequest x)
     {
         if (string.IsNullOrWhiteSpace(x.FirstName) || string.IsNullOrWhiteSpace(x.LastName) ||
@@ -21,10 +29,27 @@ public sealed class OwnerService(IRepository<Owner> owners, IRepository<Pet> pet
             throw new ArgumentException("Необходимо заполнить данные владельца");
     }
 
+    /// <summary>
+    /// Возвращает список владельцев животных
+    /// </summary>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список владельцев</returns>
     public async Task<IReadOnlyList<OwnerDto>> OwnersAsync(CancellationToken cancellationToken = default) => (await owners.GetAllAsync(cancellationToken)).Select(DtoMapper.Map).ToArray();
 
+    /// <summary>
+    /// Находит владельца по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор владельца</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные владельца или null, если запись не найдена</returns>
     public async Task<OwnerDto?> GetAsync(int id, CancellationToken cancellationToken = default) => (await owners.GetAsync(id, cancellationToken)) is { } o ? DtoMapper.Map(o) : null;
 
+    /// <summary>
+    /// Создаёт владельца на основе переданных данных
+    /// </summary>
+    /// <param name="x">Данные для сохранения</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные созданного ресурса</returns>
     public async Task<OwnerDto> CreateAsync(SaveOwnerRequest x, CancellationToken cancellationToken = default)
     {
 
@@ -40,6 +65,13 @@ public sealed class OwnerService(IRepository<Owner> owners, IRepository<Pet> pet
     }
 
 
+    /// <summary>
+    /// Обновляет владельца по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор владельца</param>
+    /// <param name="x">Данные для сохранения</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные обновлённого ресурса</returns>
     public async Task<OwnerDto> UpdateAsync(int id, SaveOwnerRequest x, CancellationToken cancellationToken = default)
     {
 
@@ -52,6 +84,11 @@ public sealed class OwnerService(IRepository<Owner> owners, IRepository<Pet> pet
     }
 
 
+    /// <summary>
+    /// Удаляет владельца по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор владельца</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
     public async Task DeleteOwnerAsync(
         int id,
         CancellationToken cancellationToken = default)
@@ -70,9 +107,20 @@ public sealed class OwnerService(IRepository<Owner> owners, IRepository<Pet> pet
     }
 
 
+    /// <summary>
+    /// Возвращает владельцев, у которых зарегистрировано несколько животных
+    /// </summary>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список владельцев нескольких питомцев</returns>
     public async Task<IReadOnlyList<OwnerDto>> OwnersWithMultiplePetsAsync(CancellationToken cancellationToken = default)
         => (await analytics.OwnersWithMultiplePetsAsync(cancellationToken)).Select(DtoMapper.Map).ToArray();
 
+    /// <summary>
+    /// Возвращает животных указанного владельца
+    /// </summary>
+    /// <param name="id">Идентификатор владельца</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список питомцев владельца</returns>
     public async Task<IReadOnlyList<PetDto>> PetsByOwnerAsync(int id, CancellationToken cancellationToken = default)
     {
 

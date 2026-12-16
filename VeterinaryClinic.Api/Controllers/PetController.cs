@@ -8,6 +8,8 @@ namespace VeterinaryClinic.Api.Controllers;
 /// <summary>
 /// Контроллер для работы с питомцами
 /// </summary>
+/// <param name="service">Прикладной сервис контроллера</param>
+/// <param name="logger">Журнал событий</param>
 [ApiController]
 [Route("api/pets")]
 public sealed class PetController(

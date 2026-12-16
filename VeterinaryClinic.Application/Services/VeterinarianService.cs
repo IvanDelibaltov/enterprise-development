@@ -13,8 +13,16 @@ namespace VeterinaryClinic.Application.Services;
 /// <summary>
 /// Выполняет операции с ресурсом «ветеринар»
 /// </summary>
+/// <param name="veterinarians">Репозиторий ветеринаров</param>
+/// <param name="specializations">Репозиторий специализаций</param>
+/// <param name="appointments">Репозиторий приёмов</param>
 public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians, IRepository<Specialization> specializations, IRepository<Appointment> appointments) : IVeterinarianService
 {
+    /// <summary>
+    /// Проверяет обязательные данные, возраст и стаж ветеринара
+    /// </summary>
+    /// <param name="x">Проверяемые данные ветеринара</param>
+    /// <exception cref="ArgumentException">Переданы недопустимые данные</exception>
     private static void Validate(SaveVeterinarianRequest x)
     {
         var today = DateOnly.FromDateTime(DateTime.Today);
@@ -26,10 +34,27 @@ public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians,
             throw new ArgumentException("Некорректный возраст или стаж ветеринара");
     }
 
+    /// <summary>
+    /// Возвращает список ветеринаров клиники
+    /// </summary>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список ветеринаров</returns>
     public async Task<IReadOnlyList<VeterinarianDto>> VeterinariansAsync(CancellationToken cancellationToken = default) => (await veterinarians.GetAllAsync(cancellationToken)).Select(DtoMapper.Map).ToArray();
 
+    /// <summary>
+    /// Находит ветеринара по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор ветеринара</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные ветеринара или null, если запись не найдена</returns>
     public async Task<VeterinarianDto?> GetAsync(int id, CancellationToken cancellationToken = default) => (await veterinarians.GetAsync(id, cancellationToken)) is { } v ? DtoMapper.Map(v) : null;
 
+    /// <summary>
+    /// Создаёт ветеринара на основе переданных данных
+    /// </summary>
+    /// <param name="x">Данные для сохранения</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные созданного ресурса</returns>
     public async Task<VeterinarianDto> CreateAsync(SaveVeterinarianRequest x, CancellationToken cancellationToken = default)
     {
 
@@ -49,6 +74,13 @@ public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians,
     }
 
 
+    /// <summary>
+    /// Обновляет ветеринара по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор ветеринара</param>
+    /// <param name="x">Данные для сохранения</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Данные обновлённого ресурса</returns>
     public async Task<VeterinarianDto> UpdateAsync(int id, SaveVeterinarianRequest x, CancellationToken cancellationToken = default)
     {
 
@@ -70,6 +102,11 @@ public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians,
     }
 
 
+    /// <summary>
+    /// Удаляет ветеринара по идентификатору
+    /// </summary>
+    /// <param name="id">Идентификатор ветеринара</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
     public async Task DeleteVeterinarianAsync(int id, CancellationToken cancellationToken = default)
     {
 
@@ -79,8 +116,20 @@ public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians,
     }
 
 
+    /// <summary>
+    /// Возвращает ветеринаров, работающих с указанным видом животных
+    /// </summary>
+    /// <param name="species">Вид животного</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список ветеринаров, работающих с указанным видом животных</returns>
     public async Task<IReadOnlyList<VeterinarianDto>> VeterinariansBySpeciesAsync(AnimalType species, CancellationToken cancellationToken = default) => (await veterinarians.FindAsync(v => v.Specialization.AnimalType == species, cancellationToken)).Select(DtoMapper.Map).ToArray();
 
+    /// <summary>
+    /// Возвращает записи на приём к указанному ветеринару
+    /// </summary>
+    /// <param name="id">Идентификатор ветеринара</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список приёмов ветеринара</returns>
     public async Task<IReadOnlyList<AppointmentDto>> AppointmentsByVeterinarianAsync(int id, CancellationToken cancellationToken = default)
     {
 
@@ -90,6 +139,12 @@ public sealed class VeterinarianService(IRepository<Veterinarian> veterinarians,
     }
 
 
+    /// <summary>
+    /// Возвращает животных, обслуживаемых указанным ветеринаром
+    /// </summary>
+    /// <param name="id">Идентификатор ветеринара</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список питомцев ветеринара без повторов</returns>
     public async Task<IReadOnlyList<PetDto>> PetsByVeterinarianAsync(int id, CancellationToken cancellationToken = default)
     {
 

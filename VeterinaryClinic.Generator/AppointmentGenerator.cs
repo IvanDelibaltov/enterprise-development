@@ -10,7 +10,13 @@ namespace VeterinaryClinic.Generator;
 /// <param name="options">Настройки генератора.</param>
 public sealed class AppointmentGenerator(IOptions<AppointmentGeneratorOptions> options)
 {
+    /// <summary>
+    /// Настройки генерации приёмов
+    /// </summary>
     private readonly AppointmentGeneratorOptions _options = options.Value;
+    /// <summary>
+    /// Уже использованные сочетания даты и кабинета в текущем запуске
+    /// </summary>
     private readonly HashSet<(DateTime Date, int Room)> _usedSlots = [];
 
     /// <summary>
@@ -30,6 +36,12 @@ public sealed class AppointmentGenerator(IOptions<AppointmentGeneratorOptions> o
             .Generate(count);
     }
 
+    /// <summary>
+    /// Формирует контракт приёма с допустимой парой питомца и ветеринара и свободным временным слотом
+    /// </summary>
+    /// <param name="faker">Источник случайных данных Bogus</param>
+    /// <param name="firstDay">Первый допустимый день генерации</param>
+    /// <returns>Сгенерированный контракт приёма</returns>
     private SaveAppointmentRequest CreateAppointment(Faker faker, DateTime firstDay)
     {
         var pair = faker.PickRandom(_options.CompatiblePairs);

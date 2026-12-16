@@ -14,6 +14,9 @@ namespace VeterinaryClinic.Tests;
 /// </summary>
 public class VeterinaryClinicTests
 {
+    /// <summary>
+    /// Наборы идентификаторов ветеринаров и ожидаемых списков питомцев
+    /// </summary>
     public static IEnumerable<object[]> VeterinarianCases =>
     [
         [1, new[] { 2, 11, 1 }],
@@ -29,6 +32,9 @@ public class VeterinaryClinicTests
         [11, Array.Empty<int>()]
     ];
 
+    /// <summary>
+    /// Наборы идентификаторов пород и ожидаемых количеств повторных приёмов
+    /// </summary>
     public static IEnumerable<object[]> BreedCases =>
     [
         [1, 6],
@@ -43,6 +49,11 @@ public class VeterinaryClinicTests
         [10, 2],
         [11, 0]
     ];
+    /// <summary>
+    /// Проверяет выбор ветеринаров по виду животного
+    /// </summary>
+    /// <param name="animalType">Вид животного</param>
+    /// <param name="expectedIds">Ожидаемые идентификаторы ветеринаров</param>
     [Theory]
     [InlineData(AnimalType.Dog, new int[] { 1, 6, 8 })]
     [InlineData(AnimalType.Cat, new int[] { 2, 7 })]
@@ -61,6 +72,11 @@ public class VeterinaryClinicTests
 
         Assert.Equal(expectedIds, result);
     }
+    /// <summary>
+    /// Проверяет выбор питомцев указанного ветеринара
+    /// </summary>
+    /// <param name="veterinarianId">Идентификатор ветеринара</param>
+    /// <param name="expectedPetIds">Ожидаемые идентификаторы питомцев</param>
     [Theory]
     [MemberData(nameof(VeterinarianCases))]
     public void GetPetsByVeterinarian(int veterinarianId, int[] expectedPetIds)
@@ -78,6 +94,11 @@ public class VeterinaryClinicTests
 
         Assert.Equal(expectedPetIds, result);
     }
+    /// <summary>
+    /// Проверяет количество повторных приёмов по породе
+    /// </summary>
+    /// <param name="breedId">Идентификатор породы</param>
+    /// <param name="expectedCount">Ожидаемое количество повторных приёмов</param>
     [Theory]
     [MemberData(nameof(BreedCases))]
     public void GetRepeatedAppointmentsByBreed(int breedId, int expectedCount)
@@ -89,6 +110,9 @@ public class VeterinaryClinicTests
 
         Assert.Equal(expectedCount, result);
     }
+    /// <summary>
+    /// Проверяет выбор владельцев нескольких питомцев
+    /// </summary>
     [Fact]
     public void GetOwnersWithMoreThanOnePet()
     {
@@ -104,6 +128,9 @@ public class VeterinaryClinicTests
 
         Assert.Equal(expectedIds, result);
     }
+    /// <summary>
+    /// Проверяет выбор приёмов за заданный месяц по номеру кабинета
+    /// </summary>
     [Fact]
     public void GetAppointmentsForCurrentMonthByRoom()
     {

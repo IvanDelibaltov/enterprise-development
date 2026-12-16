@@ -8,7 +8,15 @@ using VeterinaryClinic.Domain.Models;
 
 namespace VeterinaryClinic.Application.Services;
 
+/// <summary>
+/// Контракт аналитических запросов по владельцам питомцев
+/// </summary>
 public interface IOwnerAnalytics
 {
+    /// <summary>
+    /// Возвращает владельцев нескольких питомцев в алфавитном порядке
+    /// </summary>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список владельцев нескольких питомцев</returns>
     public Task<IReadOnlyList<Owner>> OwnersWithMultiplePetsAsync(CancellationToken cancellationToken = default);
 }

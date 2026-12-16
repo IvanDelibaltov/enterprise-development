@@ -22,10 +22,19 @@ public sealed class RabbitMqAppointmentConsumer(
     IConfiguration configuration,
     ILogger<RabbitMqAppointmentConsumer> logger) : BackgroundService
 {
+    /// <summary>
+    /// Имя обменника RabbitMQ
+    /// </summary>
     private readonly string _exchange = configuration["RabbitMQ:ExchangeName"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:ExchangeName");
+    /// <summary>
+    /// Имя очереди контрактов приёмов
+    /// </summary>
     private readonly string _queue = configuration["RabbitMQ:QueueName"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:QueueName");
+    /// <summary>
+    /// Ключ маршрутизации контрактов приёмов
+    /// </summary>
     private readonly string _routingKey = configuration["RabbitMQ:RoutingKey"]
         ?? throw new InvalidOperationException("Не задан RabbitMQ:RoutingKey");
 
@@ -50,6 +59,11 @@ public sealed class RabbitMqAppointmentConsumer(
         await Task.Delay(Timeout.InfiniteTimeSpan, stoppingToken);
     }
 
+    /// <summary>
+    /// Десериализует контракт, передаёт его прикладному сервису и подтверждает либо отклоняет сообщение
+    /// </summary>
+    /// <param name="channel">Канал RabbitMQ для подтверждения доставки</param>
+    /// <param name="delivery">Данные доставленного сообщения</param>
     private async Task ReceiveAsync(IChannel channel, BasicDeliverEventArgs delivery)
     {
         var cancellationToken = delivery.CancellationToken;

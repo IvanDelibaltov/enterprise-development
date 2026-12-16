@@ -10,9 +10,13 @@ using VeterinaryClinic.Infrastructure.PostgreSQL;
 
 namespace VeterinaryClinic.Infrastructure.PostgreSQL.Migrations
 {
+    /// <summary>
+    /// Снимок модели данных ветеринарной клиники для Entity Framework Core
+    /// </summary>
     [DbContext(typeof(ClinicDbContext))]
     partial class ClinicDbContextModelSnapshot : ModelSnapshot
     {
+        /// <inheritdoc />
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618

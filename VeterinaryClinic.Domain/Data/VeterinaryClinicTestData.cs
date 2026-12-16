@@ -228,6 +228,9 @@ public static class VeterinaryClinicTestData
             AppointmentDate = new DateTime(2026, 11, 15).AddMonths(1).AddDays(2), RoomNumber = 102, IsRepeated = true }
     });
 
+    /// <summary>
+    /// Заполняет обратные связи владельцев с питомцами в начальных данных
+    /// </summary>
     static VeterinaryClinicTestData()
     {
         foreach (var pet in Pets)

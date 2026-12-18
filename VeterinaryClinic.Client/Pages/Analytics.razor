@@ -1,0 +1,96 @@
+@page "/analytics"
+@inherits ApiComponent
+
+<PageTitle>Аналитика · Ветклиника</PageTitle>
+<header><h1>Аналитика</h1></header>
+<form class="panel editor" @onsubmit="ShowAsync" @onsubmit:preventDefault>
+    <fieldset disabled="@Busy">
+        <div class="fields">
+            <label>Отчёт
+                <select @bind="_report" @bind:after="ChangeReport">
+                    <option value="monthly">Приёмы за текущий месяц по кабинету</option>
+                    <option value="repeated">Количество повторных приёмов по породе</option>
+                    <option value="multiple">Владельцы нескольких питомцев</option>
+                    <option value="species">Ветеринары по виду животного</option>
+                    <option value="doctorPets">Питомцы ветеринара без повторов</option>
+                    <option value="breedPets">Питомцы по породе</option>
+                    <option value="ownerPets">Питомцы владельца</option>
+                    <option value="petVisits">Приёмы питомца</option>
+                    <option value="petOwner">Владелец питомца</option>
+                    <option value="specialists">Ветеринары по специализации</option>
+                    <option value="doctorVisits">Приёмы ветеринара</option>
+                </select>
+            </label>
+            @if (_report == "monthly")
+            {
+                <label>Кабинет<input type="number" min="1" required @bind="_room" @bind:after="Clear" /></label>
+            }
+            else if (_report == "species")
+            {
+                <label>Вид животного
+                    <select @bind="_species" @bind:after="Clear">
+                        @foreach (var type in Enum.GetValues<AnimalType>())
+                        {
+                            <option value="@type">@type.Caption()</option>
+                        }
+                    </select>
+                </label>
+            }
+            else if (_report != "multiple")
+            {
+                <label>@_parameter
+                    <select required @bind="_id" @bind:after="Clear">
+                        <option value="">Выберите из списка</option>
+                        @foreach (var option in _options)
+                        {
+                            <option value="@option.Id">@option.Name</option>
+                        }
+                    </select>
+                </label>
+            }
+        </div>
+        <div class="buttons">
+            <button class="primary" type="submit">Показать</button>
+        </div>
+    </fieldset>
+</form>
+@if (Error is not null)
+{
+    <p class="error" role="alert">@Error</p>
+    <button @onclick="ReloadAsync">Обновить справочники</button>
+}
+@if (Busy)
+{
+    <p role="status">Загрузка…</p>
+}
+else if (_rows is not null)
+{
+    <section class="panel scroll" aria-label="Результат запроса">
+        @if (_rows.Length == 0)
+        {
+            <p class="empty" role="status">По этому запросу записей нет.</p>
+        }
+        else
+        {
+            <table>
+                <thead><tr>
+                    @foreach (var header in _headers)
+                    {
+                        <th>@header</th>
+                    }
+                </tr></thead>
+                <tbody>
+                    @foreach (var row in _rows)
+                    {
+                        <tr>
+                            @for (var i = 0; i < row.Length; i++)
+                            {
+                                <td data-label="@_headers[i]">@row[i]</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </section>
+}

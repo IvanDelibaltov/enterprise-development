@@ -34,4 +34,8 @@ builder.AddProject<Projects.VeterinaryClinic_Generator_RabbitMq>(
     .WithEnvironment("RabbitMQ__RoutingKey", routingKey)
     .WithEnvironment(connectRetryKey, "5");
 
+builder.AddProject<Projects.VeterinaryClinic_Client>("veterinaryclinic-client")
+    .WithReference(api)
+    .WaitFor(api);
+
 builder.Build().Run();

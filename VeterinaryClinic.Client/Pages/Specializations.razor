@@ -1,0 +1,18 @@
+@page "/specializations"
+
+<Registry TItem="SpecializationDto" TRequest="SaveSpecializationRequest"
+          Resource="specializations" Title="Специализации" AddLabel="Новая специализация"
+          Headers='@(new string[] { "Название", "Вид животного" })'
+          Id="x => x.Id" Cells="Cells" Prepare="Prepare" Request="Request">
+    <Fields>
+        <label>Название<input type="text" required pattern=".*\S.*" @bind="_name" /></label>
+        <label>Вид животного
+            <select @bind="_animalType">
+                @foreach (var type in Enum.GetValues<AnimalType>())
+                {
+                    <option value="@type">@type.Caption()</option>
+                }
+            </select>
+        </label>
+    </Fields>
+</Registry>

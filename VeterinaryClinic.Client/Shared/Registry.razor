@@ -1,0 +1,100 @@
+@typeparam TItem where TItem : class
+@typeparam TRequest
+@inherits ApiComponent
+
+<PageTitle>@Title · Ветклиника</PageTitle>
+<header>
+    <h1>@Title</h1>
+    @if (!_editing && _deleting is null)
+    {
+        <button class="primary" disabled="@Busy" @onclick="() => OpenAsync(null)">
+            <span aria-hidden="true">＋</span> @AddLabel
+        </button>
+    }
+</header>
+
+@if (Error is not null)
+{
+    <p class="error" role="alert">@Error</p>
+}
+@if (_editing || _deleting is not null)
+{
+    <form class="panel editor" @onsubmit="SubmitAsync" @onsubmit:preventDefault>
+        <fieldset disabled="@Busy">
+            @if (_editing)
+            {
+                <legend>@(_selected is null ? AddLabel : $"Редактирование записи № {_selected}")</legend>
+                <div class="fields">@Fields</div>
+            }
+            else
+            {
+                <legend>Удалить запись № @_selected?</legend>
+                <p>@_deleting</p>
+            }
+            <div class="buttons">
+                <button type="submit" class="@(_editing ? "primary" : "danger")">
+                    @(_editing ? "Сохранить" : "Подтвердить удаление")
+                </button>
+                <button type="button" @onclick="Close">Отмена</button>
+            </div>
+        </fieldset>
+    </form>
+}
+else
+{
+    var rows = _rows.Where(r => r.Values.Any(v =>
+        v.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase))).ToArray();
+
+    <section class="panel" aria-label="@Title" aria-busy="@Busy">
+        <div class="toolbar">
+            <label class="search">
+                <svg aria-hidden="true"><use href="#search" /></svg>
+                <input type="search" placeholder="Поиск по таблице" aria-label="Поиск по таблице"
+                       @bind="_search" @bind:event="oninput" />
+            </label>
+            <span class="counter">Найдено <b>@rows.Length</b> из @_rows.Length</span>
+            <button class="icon" title="Обновить" aria-label="Обновить" disabled="@Busy"
+                    @onclick="() => RunAsync(LoadAsync)">
+                <svg aria-hidden="true"><use href="#refresh" /></svg>
+            </button>
+        </div>
+        <div class="scroll">
+            <table>
+                <thead>
+                    <tr>
+                        @foreach (var heading in Headers)
+                        {
+                            <th>@heading</th>
+                        }
+                        <th class="actions">Действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in rows)
+                    {
+                        <tr @key="row.Id">
+                            @for (var i = 0; i < row.Values.Length; i++)
+                            {
+                                <td data-label="@Headers[i]">@row.Values[i]</td>
+                            }
+                            <td class="actions">
+                                <button class="icon" title="Изменить" aria-label="Изменить запись @row.Id"
+                                        disabled="@Busy" @onclick="() => OpenAsync(row.Id)">
+                                    <svg aria-hidden="true"><use href="#edit" /></svg>
+                                </button>
+                                <button class="icon remove" title="Удалить" aria-label="Удалить запись @row.Id"
+                                        disabled="@Busy" @onclick='() => ConfirmDelete(row.Id, string.Join(" · ", row.Values))'>
+                                    <svg aria-hidden="true"><use href="#trash" /></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (Busy || rows.Length == 0)
+        {
+            <p class="empty" role="status">@(Busy ? "Загрузка…" : "Записи не найдены")</p>
+        }
+    </section>
+}

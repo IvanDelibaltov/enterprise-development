@@ -1,0 +1,14 @@
+@page "/owners"
+
+<Registry TItem="OwnerDto" TRequest="SaveOwnerRequest"
+          Resource="owners" Title="Владельцы" AddLabel="Новый владелец"
+          Headers='@(new string[] { "Владелец", "Телефон", "Адрес" })'
+          Id="x => x.Id" Cells="Cells" Prepare="Prepare" Request="Request">
+    <Fields>
+        <label>Фамилия<input type="text" required pattern=".*\S.*" @bind="_lastName" /></label>
+        <label>Имя<input type="text" required pattern=".*\S.*" @bind="_firstName" /></label>
+        <label>Отчество<input type="text" @bind="_patronymic" /></label>
+        <label>Телефон<input type="tel" required pattern=".*\S.*" @bind="_phone" /></label>
+        <label>Адрес<input type="text" required pattern=".*\S.*" @bind="_address" /></label>
+    </Fields>
+</Registry>

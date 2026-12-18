@@ -1,0 +1,25 @@
+@page "/veterinarians"
+
+<Registry TItem="VeterinarianDto" TRequest="SaveVeterinarianRequest"
+          Resource="veterinarians" Title="Ветеринары" AddLabel="Новый ветеринар"
+          Headers='@(new string[] { "Ветеринар", "Специализация", "Телефон", "Стаж, лет" })'
+          Id="x => x.Id" Cells="Cells" Prepare="Prepare" Request="Request" LoadRelated="LoadRelatedAsync">
+    <Fields>
+        <label>Фамилия<input type="text" required pattern=".*\S.*" @bind="_lastName" /></label>
+        <label>Имя<input type="text" required pattern=".*\S.*" @bind="_firstName" /></label>
+        <label>Отчество<input type="text" @bind="_patronymic" /></label>
+        <label>Телефон<input type="tel" required pattern=".*\S.*" @bind="_phone" /></label>
+        <label>Номер паспорта<input type="text" required pattern=".*\S.*" @bind="_passportNumber" /></label>
+        <label>Дата рождения<input type="date" required max='@DateTime.Today.AddYears(-18).ToString("yyyy-MM-dd")' @bind="_birthDate" /></label>
+        <label>Специализация
+            <select @bind="_specializationId" required>
+                <option value="">Выберите из списка</option>
+                @foreach (var entry in _specializations)
+                {
+                    <option value="@entry.Id">@entry.Name · @entry.AnimalType.Caption()</option>
+                }
+            </select>
+        </label>
+        <label>Стаж в годах<input type="number" required min="0" @bind="_experienceYears" /></label>
+    </Fields>
+</Registry>

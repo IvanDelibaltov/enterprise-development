@@ -1,0 +1,36 @@
+@page "/"
+@page "/appointments"
+
+<Registry TItem="AppointmentDto" TRequest="SaveAppointmentRequest"
+          Resource="appointments" Title="Приёмы" AddLabel="Новый приём"
+          Headers='@(new string[] { "Дата и время", "Питомец", "Ветеринар", "Кабинет", "Тип приёма" })'
+          Id="x => x.Id" Cells="Cells" Prepare="Prepare" Request="Request" LoadRelated="LoadRelatedAsync">
+    <Fields>
+        <label>Питомец
+            <select @bind="_petId" @bind:after="ResetVet" required>
+                <option value="">Выберите питомца</option>
+                @foreach (var entry in _pets)
+                {
+                    <option value="@entry.Id">@entry.Name · № @entry.Id</option>
+                }
+            </select>
+        </label>
+        <label>Ветеринар
+            <select @bind="_veterinarianId" disabled="@(_petId is null)" required>
+                <option value="">Выберите ветеринара</option>
+                @foreach (var entry in AvailableVets())
+                {
+                    <option value="@entry.Id">@entry.FullName()</option>
+                }
+            </select>
+        </label>
+        <label>Дата и время приёма
+            <input type="datetime-local" required step="1" @bind="_appointmentDate"
+                   @bind:format="yyyy-MM-ddTHH:mm:ss"
+                   min='@DateTime.Today.ToString("yyyy-MM-ddTHH:mm:ss")'
+                   max='@DateTime.Today.AddYears(5).ToString("yyyy-MM-ddTHH:mm:ss")' />
+        </label>
+        <label>Номер кабинета<input type="number" min="1" required @bind="_roomNumber" /></label>
+        <label class="check"><input type="checkbox" @bind="_isRepeated" /> Повторный приём</label>
+    </Fields>
+</Registry>

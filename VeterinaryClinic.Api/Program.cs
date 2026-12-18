@@ -16,6 +16,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+var clientOrigin = builder.Configuration["ClientOrigin"]
+    ?? throw new InvalidOperationException("Не задан адрес клиента ClientOrigin");
+builder.Services.AddCors(options => options.AddDefaultPolicy(policy => policy
+    .WithOrigins(clientOrigin)
+    .WithMethods("GET", "POST", "PUT", "DELETE")
+    .AllowAnyHeader()));
 builder.Services.AddOpenApi();
 var connectionString = builder.Configuration.GetConnectionString("clinicdb");
 if (string.IsNullOrWhiteSpace(connectionString))
@@ -40,6 +46,7 @@ using (var scope = app.Services.CreateScope())
     await db.Database.MigrateAsync();
 }
 app.UseExceptionHandler();
+app.UseCors();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

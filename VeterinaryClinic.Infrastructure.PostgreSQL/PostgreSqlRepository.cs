@@ -33,58 +33,58 @@ public sealed class PostgreSqlRepository<T>(ClinicDbContext db) : IRepository<T>
     }
 
     /// <summary>
-    /// Возвращает все сущности из хранилища.
+    /// Возвращает все сущности из хранилища
     /// </summary>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Список сущностей.</returns>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список сущностей</returns>
     public async Task<IReadOnlyList<T>> GetAllAsync(CancellationToken cancellationToken = default)
         => await Query().AsSplitQuery().ToListAsync(cancellationToken);
 
     /// <summary>
-    /// Находит сущности, соответствующие условию.
+    /// Находит сущности, соответствующие условию
     /// </summary>
-    /// <param name="predicate">Условие отбора сущностей.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Список найденных сущностей.</returns>
+    /// <param name="predicate">Условие отбора сущностей</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Список найденных сущностей</returns>
     public async Task<IReadOnlyList<T>> FindAsync(Expression<Func<T, bool>> predicate,
         CancellationToken cancellationToken = default)
         => await Query().Where(predicate).AsSplitQuery().ToListAsync(cancellationToken);
 
     /// <summary>
-    /// Проверяет наличие хотя бы одной сущности, соответствующей условию.
+    /// Проверяет наличие хотя бы одной сущности, соответствующей условию
     /// </summary>
-    /// <param name="predicate">Условие проверки.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>True, если подходящая сущность существует; иначе false.</returns>
+    /// <param name="predicate">Условие проверки</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>True, если подходящая сущность существует; иначе false</returns>
     public Task<bool> AnyAsync(Expression<Func<T, bool>> predicate,
         CancellationToken cancellationToken = default)
         => db.Set<T>().AnyAsync(predicate, cancellationToken);
 
     /// <summary>
-    /// Подсчитывает сущности, соответствующие условию.
+    /// Подсчитывает сущности, соответствующие условию
     /// </summary>
-    /// <param name="predicate">Условие отбора.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Количество подходящих сущностей.</returns>
+    /// <param name="predicate">Условие отбора</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Количество подходящих сущностей</returns>
     public Task<int> CountAsync(Expression<Func<T, bool>> predicate,
         CancellationToken cancellationToken = default)
         => db.Set<T>().CountAsync(predicate, cancellationToken);
 
     /// <summary>
-    /// Получает сущность по идентификатору.
+    /// Получает сущность по идентификатору
     /// </summary>
-    /// <param name="id">Идентификатор сущности.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Найденная сущность или null, если она отсутствует.</returns>
+    /// <param name="id">Идентификатор сущности</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Найденная сущность или null, если она отсутствует</returns>
     public Task<T?> GetAsync(int id, CancellationToken cancellationToken = default)
         => Query().FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
     /// <summary>
-    /// Добавляет сущность в хранилище.
+    /// Добавляет сущность в хранилище
     /// </summary>
-    /// <param name="entity">Создаваемая сущность.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Сохранённая сущность.</returns>
+    /// <param name="entity">Создаваемая сущность</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Сохранённая сущность</returns>
     public async Task<T> CreateAsync(T entity, CancellationToken cancellationToken = default)
     {
         await db.Set<T>().AddAsync(entity, cancellationToken);
@@ -93,13 +93,13 @@ public sealed class PostgreSqlRepository<T>(ClinicDbContext db) : IRepository<T>
     }
 
     /// <summary>
-    /// Изменяет существующую сущность.
+    /// Изменяет существующую сущность
     /// </summary>
-    /// <param name="id">Идентификатор изменяемой сущности.</param>
-    /// <param name="apply">Действие, применяющее изменения.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>Обновлённая сущность.</returns>
-    /// <exception cref="KeyNotFoundException">Сущность не найдена.</exception>
+    /// <param name="id">Идентификатор изменяемой сущности</param>
+    /// <param name="apply">Действие, применяющее изменения</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>Обновлённая сущность</returns>
+    /// <exception cref="KeyNotFoundException">Сущность не найдена</exception>
     public async Task<T> UpdateAsync(int id, Action<T> apply, CancellationToken cancellationToken = default)
     {
         var entity = await GetAsync(id, cancellationToken)
@@ -110,11 +110,11 @@ public sealed class PostgreSqlRepository<T>(ClinicDbContext db) : IRepository<T>
     }
 
     /// <summary>
-    /// Удаляет сущность по идентификатору.
+    /// Удаляет сущность по идентификатору
     /// </summary>
-    /// <param name="id">Идентификатор удаляемой сущности.</param>
-    /// <param name="cancellationToken">Токен отмены операции.</param>
-    /// <returns>True, если сущность удалена; иначе false.</returns>
+    /// <param name="id">Идентификатор удаляемой сущности</param>
+    /// <param name="cancellationToken">Токен отмены операции</param>
+    /// <returns>True, если сущность удалена; иначе false</returns>
     public async Task<bool> RemoveAsync(int id, CancellationToken cancellationToken = default)
     {
         var entity = await GetAsync(id, cancellationToken);

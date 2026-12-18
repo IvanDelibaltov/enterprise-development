@@ -5,12 +5,12 @@ using Microsoft.Extensions.Options;
 namespace VeterinaryClinic.Generator;
 
 /// <summary>
-/// Фоновая служба генерации и отправки приёмов партиями.
+/// Фоновая служба генерации и отправки приёмов партиями
 /// </summary>
-/// <param name="options">Настройки генерации.</param>
-/// <param name="generator">Генератор контрактов.</param>
-/// <param name="publisher">Отправитель контрактов.</param>
-/// <param name="logger">Журнал службы.</param>
+/// <param name="options">Настройки генерации</param>
+/// <param name="generator">Генератор контрактов</param>
+/// <param name="publisher">Отправитель контрактов</param>
+/// <param name="logger">Журнал службы</param>
 public sealed class AppointmentGeneratorService(
     IOptions<AppointmentGeneratorOptions> options,
     AppointmentGenerator generator,

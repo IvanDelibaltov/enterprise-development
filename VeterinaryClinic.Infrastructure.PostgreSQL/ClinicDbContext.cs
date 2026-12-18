@@ -95,7 +95,7 @@ public sealed class ClinicDbContext(DbContextOptions<ClinicDbContext> options) :
             b.HasIndex(x => new { x.AppointmentDate, x.RoomNumber }).IsUnique();
         });
 
-        // Фиксированные начальные данные включаются в миграцию EF Core.
+        // Фиксированные начальные данные включаются в миграцию EF Core
         modelBuilder.Entity<Breed>().HasData(VeterinaryClinicTestData.Breeds);
         modelBuilder.Entity<Specialization>().HasData(VeterinaryClinicTestData.Specializations);
         modelBuilder.Entity<Owner>().HasData(VeterinaryClinicTestData.Owners.Select(x => new

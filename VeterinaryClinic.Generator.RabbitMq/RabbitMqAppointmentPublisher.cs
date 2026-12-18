@@ -5,10 +5,10 @@ using VeterinaryClinic.Application.Contracts.Appointments;
 namespace VeterinaryClinic.Generator.RabbitMq;
 
 /// <summary>
-/// Публикует контракты приёмов в RabbitMQ с подтверждением от брокера.
+/// Публикует контракты приёмов в RabbitMQ с подтверждением от брокера
 /// </summary>
-/// <param name="connection">Подключение к брокеру.</param>
-/// <param name="configuration">Настройки очереди и обменника.</param>
+/// <param name="connection">Подключение к брокеру</param>
+/// <param name="configuration">Настройки очереди и обменника</param>
 public sealed class RabbitMqAppointmentPublisher(
     IConnection connection, IConfiguration configuration) : IAppointmentPublisher
 {

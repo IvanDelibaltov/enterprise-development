@@ -5,9 +5,9 @@ using VeterinaryClinic.Application.Contracts.Appointments;
 namespace VeterinaryClinic.Generator;
 
 /// <summary>
-/// Генерирует контракты приёмов на основе допустимых пар питомцев и ветеринаров.
+/// Генерирует контракты приёмов на основе допустимых пар питомцев и ветеринаров
 /// </summary>
-/// <param name="options">Настройки генератора.</param>
+/// <param name="options">Настройки генератора</param>
 public sealed class AppointmentGenerator(IOptions<AppointmentGeneratorOptions> options)
 {
     /// <summary>
@@ -20,10 +20,10 @@ public sealed class AppointmentGenerator(IOptions<AppointmentGeneratorOptions> o
     private readonly HashSet<(DateTime Date, int Room)> _usedSlots = [];
 
     /// <summary>
-    /// Создаёт партию контрактов без совпадений даты и кабинета в рамках запуска.
+    /// Создаёт партию контрактов без совпадений даты и кабинета в рамках запуска
     /// </summary>
-    /// <param name="count">Количество приёмов.</param>
-    /// <returns>Сгенерированные контракты.</returns>
+    /// <param name="count">Количество приёмов</param>
+    /// <returns>Сгенерированные контракты</returns>
     public IReadOnlyList<SaveAppointmentRequest> Generate(int count)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);

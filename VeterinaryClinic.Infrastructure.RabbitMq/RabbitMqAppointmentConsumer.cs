@@ -10,12 +10,12 @@ using VeterinaryClinic.Application.Contracts.Appointments;
 namespace VeterinaryClinic.Infrastructure.RabbitMq;
 
 /// <summary>
-/// Получает контракты приёмов и сохраняет их через прикладной сервис.
+/// Получает контракты приёмов и сохраняет их через прикладной сервис
 /// </summary>
-/// <param name="connection">Подключение к брокеру.</param>
-/// <param name="scopeFactory">Фабрика областей зависимостей.</param>
-/// <param name="configuration">Настройки очереди и обменника.</param>
-/// <param name="logger">Журнал получателя.</param>
+/// <param name="connection">Подключение к брокеру</param>
+/// <param name="scopeFactory">Фабрика областей зависимостей</param>
+/// <param name="configuration">Настройки очереди и обменника</param>
+/// <param name="logger">Журнал получателя</param>
 public sealed class RabbitMqAppointmentConsumer(
     IConnection connection,
     IServiceScopeFactory scopeFactory,
@@ -73,7 +73,7 @@ public sealed class RabbitMqAppointmentConsumer(
             var request = JsonSerializer.Deserialize<SaveAppointmentRequest>(delivery.Body.Span)
                 ?? throw new JsonException("Получен пустой контракт приёма");
 
-            // Время приёма задаётся без часового пояса.
+            // Время приёма задаётся без часового пояса
             request = request with
             {
                 AppointmentDate = DateTime.SpecifyKind(request.AppointmentDate, DateTimeKind.Unspecified)
@@ -103,7 +103,7 @@ public sealed class RabbitMqAppointmentConsumer(
             return;
         }
 
-        // Подтверждаем сообщение только после успешного сохранения приёма.
+        // Подтверждаем сообщение только после успешного сохранения приёма
         await channel.BasicAckAsync(delivery.DeliveryTag, multiple: false,
             cancellationToken: cancellationToken);
         logger.LogInformation("Сохранён приём с Id {Id}", saved.Id);

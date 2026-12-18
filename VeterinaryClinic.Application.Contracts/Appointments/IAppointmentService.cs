@@ -12,27 +12,27 @@ namespace VeterinaryClinic.Application.Contracts.Appointments;
 public interface IAppointmentService
 {
     /// <summary>
-    /// Возвращает все записи на приём.
+    /// Возвращает все записи на приём
     /// </summary>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Список приёмов</returns>
     public Task<IReadOnlyList<AppointmentDto>> AppointmentsAsync(CancellationToken cancellationToken = default);
     /// <summary>
-    /// Находит приём по идентификатору.
+    /// Находит приём по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор приёма</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Данные приёма или null, если запись не найдена</returns>
     public Task<AppointmentDto?> GetAsync(int id, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Создаёт приём на основе переданных данных.
+    /// Создаёт приём на основе переданных данных
     /// </summary>
     /// <param name="request">Данные для сохранения</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Данные созданного ресурса</returns>
     public Task<AppointmentDto> CreateAsync(SaveAppointmentRequest request, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Обновляет приём по идентификатору.
+    /// Обновляет приём по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор приёма</param>
     /// <param name="request">Данные для сохранения</param>
@@ -40,13 +40,13 @@ public interface IAppointmentService
     /// <returns>Данные обновлённого ресурса</returns>
     public Task<AppointmentDto> UpdateAsync(int id, SaveAppointmentRequest request, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Удаляет приём по идентификатору.
+    /// Удаляет приём по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор приёма</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     public Task DeleteAppointmentAsync(int id, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Возвращает записи на приём за указанный месяц и для заданного кабинета.
+    /// Возвращает записи на приём за указанный месяц и для заданного кабинета
     /// </summary>
     /// <param name="room">Номер кабинета</param>
     /// <param name="today">Дата, определяющая месяц отбора</param>

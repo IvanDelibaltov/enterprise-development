@@ -12,27 +12,27 @@ namespace VeterinaryClinic.Application.Contracts.Pets;
 public interface IPetService
 {
     /// <summary>
-    /// Возвращает список животных клиники.
+    /// Возвращает список животных клиники
     /// </summary>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Список питомцев</returns>
     public Task<IReadOnlyList<PetDto>> PetsAsync(CancellationToken cancellationToken = default);
     /// <summary>
-    /// Находит животное по идентификатору.
+    /// Находит животное по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Данные питомца или null, если запись не найдена</returns>
     public Task<PetDto?> GetAsync(int id, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Создаёт животное на основе переданных данных.
+    /// Создаёт животное на основе переданных данных
     /// </summary>
     /// <param name="request">Данные для сохранения</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Данные созданного ресурса</returns>
     public Task<PetDto> CreateAsync(SavePetRequest request, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Обновляет животное по идентификатору.
+    /// Обновляет животное по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     /// <param name="request">Данные для сохранения</param>
@@ -40,20 +40,20 @@ public interface IPetService
     /// <returns>Данные обновлённого ресурса</returns>
     public Task<PetDto> UpdateAsync(int id, SavePetRequest request, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Удаляет животное по идентификатору.
+    /// Удаляет животное по идентификатору
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     public Task DeletePetAsync(int id, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Возвращает владельца указанного животного.
+    /// Возвращает владельца указанного животного
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     /// <param name="cancellationToken">Токен отмены операции</param>
     /// <returns>Владелец питомца или null, если владелец не назначен</returns>
     public Task<OwnerDto?> OwnerByPetAsync(int id, CancellationToken cancellationToken = default);
     /// <summary>
-    /// Возвращает записи на приём указанного животного.
+    /// Возвращает записи на приём указанного животного
     /// </summary>
     /// <param name="id">Идентификатор питомца</param>
     /// <param name="cancellationToken">Токен отмены операции</param>

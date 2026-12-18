@@ -10,7 +10,7 @@ using VeterinaryClinic.Tests.TestDoubles;
 namespace VeterinaryClinic.Tests;
 
 /// <summary>
-/// Проверяет генерацию, передачу партиями и обработку контрактов прикладным сервисом.
+/// Проверяет генерацию, передачу партиями и обработку контрактов прикладным сервисом
 /// </summary>
 public class AppointmentGeneratorTests
 {
